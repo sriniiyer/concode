@@ -1,0 +1,75 @@
+[tool.poetry]
+name = "concode-mapping"
+version = "1.0.0"
+description = "Mapping Language to Code in Programmatic Context"
+authors = ["Research Team"]
+readme = "README.md"
+packages = [{include = ".", from = "."}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+torch = ">=1.0.0"
+antlr4-python3-runtime = "==4.6"
+ipython = "^7.0.0"
+numpy = "^1.21.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.0.0"
+pytest-cov = "^4.0.0"
+pytest-mock = "^3.10.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = [
+    "tests",
+]
+python_files = [
+    "test_*.py",
+    "*_test.py",
+]
+python_classes = [
+    "Test*",
+]
+python_functions = [
+    "test_*",
+]
+markers = [
+    "unit: marks tests as unit tests (deselect with '-m \"not unit\"')",
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    "java/*",
+    "tools/*",
+    "concode/*",
+    "data/*",
+    "*/site-packages/*",
+    "*/__pycache__/*",
+    "build.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
